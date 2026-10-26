@@ -77,7 +77,14 @@
     background: #fff;
     flex-shrink: 0;
   }
-  .chart-lock-btn {
+  .title-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .chart-lock-btn,
+  .year-download-btn {
     appearance: none;
     display: inline-flex;
     align-items: center;
@@ -92,12 +99,14 @@
     cursor: pointer;
     flex-shrink: 0;
   }
-  .chart-lock-btn svg {
+  .chart-lock-btn svg,
+  .year-download-btn svg {
     width: 16px;
     height: 16px;
     display: block;
   }
-  .chart-lock-btn:hover {
+  .chart-lock-btn:hover,
+  .year-download-btn:hover {
     color: var(--navy);
     border-color: var(--navy);
   }
@@ -106,9 +115,20 @@
     color: #fff;
     border-color: var(--navy);
   }
-  .chart-lock-btn:focus-visible {
+  .chart-lock-btn:focus-visible,
+  .year-download-btn:focus-visible {
     outline: 2px solid var(--navy);
     outline-offset: 2px;
+  }
+  .year-download-btn {
+    display: none;
+  }
+  body.year-mode.year-ready .year-download-btn {
+    display: inline-flex;
+  }
+  .year-download-btn.is-busy {
+    opacity: 0.5;
+    pointer-events: none;
   }
   body.chart-locked .task-row .row-grid {
     cursor: default;
@@ -1899,7 +1919,12 @@
 
 <div class="title-bar screen-only">
   <h1>Construction timeline</h1>
-  <button type="button" id="chart-lock-btn" class="chart-lock-btn" aria-pressed="true" title="Unlock chart to edit" aria-label="Unlock chart to edit"></button>
+  <div class="title-bar-actions">
+    <button type="button" id="year-download-btn" class="year-download-btn" title="Download PDF" aria-label="Download year forecast as PDF">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.25a.75.75 0 0 1 .75.75v6.19l1.72-1.72a.75.75 0 1 1 1.06 1.06l-3 3a.75.75 0 0 1-1.06 0l-3-3a.75.75 0 0 1 1.06-1.06L7.25 8.19V2A.75.75 0 0 1 8 1.25z"/><path fill="currentColor" d="M3.25 11.5a.75.75 0 0 0-1.5 0v1.25A2.25 2.25 0 0 0 4 15h8a2.25 2.25 0 0 0 2.25-2.25V11.5a.75.75 0 0 0-1.5 0v1.25a.75.75 0 0 1-.75.75H4a.75.75 0 0 1-.75-.75V11.5z"/></svg>
+    </button>
+    <button type="button" id="chart-lock-btn" class="chart-lock-btn" aria-pressed="true" title="Unlock chart to edit" aria-label="Unlock chart to edit"></button>
+  </div>
 </div>
 <p class="subtitle screen-only" id="period-subtitle">Weekly increments · <span id="range-label">…</span> · billing shown per week, split evenly across each task's active weeks</p>
 <div class="period-controls screen-only">
@@ -2196,7 +2221,9 @@ function syncCrewToggle() {
 
 function syncYearModeChrome() {
   if (document.body.classList.contains("year-exiting")) return;
-  document.body.classList.toggle("year-mode", periodMode === "year");
+  const isYear = periodMode === "year";
+  document.body.classList.toggle("year-mode", isYear);
+  if (!isYear) document.body.classList.remove("year-ready");
   const cards = document.getElementById("year-cards");
   if (cards && periodMode !== "year") cards.innerHTML = "";
 }
@@ -2354,6 +2381,9 @@ document.getElementById("crew-toggle").addEventListener("click", () => {
 });
 document.getElementById("chart-lock-btn").addEventListener("click", () => {
   setChartLocked(!chartLocked);
+});
+document.getElementById("year-download-btn").addEventListener("click", () => {
+  downloadYearPdf();
 });
 setChartLocked(true);
 document.getElementById("period-subtitle").addEventListener("click", (e) => {
@@ -3837,6 +3867,7 @@ function buildYearPrintPages(data) {
   );
 
   printRoot.appendChild(page);
+  document.body.classList.add("year-ready");
 }
 
 function renderChart(config, JOBS, colors) {
@@ -4691,6 +4722,259 @@ function renderChart(config, JOBS, colors) {
     wrap.scrollTop = scrollTop;
   }
   window.scrollTo(window.scrollX, pageY);
+}
+
+const PDF_LIB_SOURCES = [
+  "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+];
+let pdfLibPromise = null;
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[src="' + src + '"]');
+    if (existing && existing.dataset.loaded === "1") {
+      resolve();
+      return;
+    }
+    const script = existing || document.createElement("script");
+    script.src = src;
+    script.onload = () => {
+      script.dataset.loaded = "1";
+      resolve();
+    };
+    script.onerror = () => reject(new Error("Could not load PDF tools"));
+    if (!existing) document.head.appendChild(script);
+  });
+}
+
+function loadPdfLib() {
+  if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+  if (!pdfLibPromise) {
+    pdfLibPromise = Promise.all(PDF_LIB_SOURCES.map(loadScript)).then(() => {
+      if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
+        throw new Error("PDF tools unavailable");
+      }
+    }).catch((err) => {
+      pdfLibPromise = null;
+      throw err;
+    });
+  }
+  return pdfLibPromise;
+}
+
+function yearPrintCss() {
+  let rootCss = "";
+  let printCss = "";
+  for (const sheet of document.styleSheets) {
+    let rules;
+    try {
+      rules = sheet.cssRules;
+    } catch (err) {
+      continue;
+    }
+    for (const rule of rules) {
+      if (rule.selectorText === ":root") rootCss += rule.cssText + "\n";
+      if (rule.media && Array.from(rule.media).some((query) => String(query).indexOf("print") !== -1)) {
+        for (const inner of rule.cssRules) printCss += inner.cssText + "\n";
+      }
+    }
+  }
+  return rootCss + printCss;
+}
+
+function pdfSheetCss() {
+  return [
+    "html, body.pdf-sheet { margin: 0; padding: 0; background: #fff; width: 1000px; height: auto; overflow: visible; display: block; }",
+    "body.pdf-sheet, body.pdf-sheet * { box-sizing: border-box; }",
+    "body.pdf-sheet { font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #222; --label-w-p: 300px; }",
+    "body.pdf-sheet .print-only { display: block; }",
+    "body.pdf-sheet .print-page { width: 1000px; padding-bottom: 8px; page-break-after: auto; break-after: auto; }",
+    "body.pdf-sheet .print-page-title { font-size: 18px; margin: 0 0 4px; }",
+    "body.pdf-sheet .print-page-sub { font-size: 12px; margin: 0 0 14px; }",
+    "body.pdf-sheet .p-year-cards { gap: 12px; margin: 0 0 16px; }",
+    "body.pdf-sheet .p-year-card { padding: 10px 12px 8px; }",
+    "body.pdf-sheet .p-year-card-year { font-size: 12px; }",
+    "body.pdf-sheet .p-year-card-amount { font-size: 20px; }",
+    "body.pdf-sheet .p-year-card-cost, body.pdf-sheet .p-year-card-meta { font-size: 11px; }",
+    "body.pdf-sheet .p-header-row, body.pdf-sheet .p-body-row, body.pdf-sheet .p-year-footer { width: 100%; }",
+    "body.pdf-sheet .p-header-row { height: auto; min-height: 32px; }",
+    "body.pdf-sheet .p-header-label, body.pdf-sheet .p-row-label, body.pdf-sheet .p-year-footer-label { width: 300px; min-width: 300px; font-size: 12px; }",
+    "body.pdf-sheet .p-year-footer-label { white-space: normal; line-height: 1.25; }",
+    "body.pdf-sheet .p-header-col { font-size: 12px; }",
+    "body.pdf-sheet .p-year-header .p-year-col, body.pdf-sheet .p-year-header .p-year-total, body.pdf-sheet .p-year-cell { width: auto; min-width: 0; flex: 1 1 0; font-size: 12px; padding-right: 10px; }",
+    "body.pdf-sheet .p-body-row, body.pdf-sheet .p-year-row, body.pdf-sheet .p-year-footer { height: auto; min-height: 28px; overflow: visible; }",
+    "body.pdf-sheet .p-year-footer { min-height: 30px; }"
+  ].join("\n");
+}
+
+function sheetBox(body) {
+  const page = body.querySelector(".print-page") || body;
+  const rect = page.getBoundingClientRect();
+  return { page: page, width: Math.ceil(rect.width), height: Math.ceil(rect.height) };
+}
+
+function pdfBlockBounds(root) {
+  const origin = root.getBoundingClientRect().top;
+  const selector = ".print-page-title, .print-page-sub, .p-year-cards, .p-header-row, .p-year-row, .p-year-footer";
+  return Array.from(root.querySelectorAll(selector)).map((el) => {
+    const rect = el.getBoundingClientRect();
+    let kind = "block";
+    if (el.classList.contains("p-header-row")) kind = "header";
+    if (el.classList.contains("p-year-footer")) kind = "footer";
+    return { kind: kind, top: rect.top - origin, bottom: rect.bottom - origin };
+  });
+}
+
+function canvasPageEnds(canvasHeight, firstHeight, nextHeight, blocks) {
+  const ends = [];
+  let y = 0;
+  let page = 0;
+  const footers = blocks.filter((block) => block.kind === "footer");
+  const footerTop = footers.length ? footers[0].top : null;
+  const footerBottom = footers.length ? footers[footers.length - 1].bottom : null;
+  while (y < canvasHeight - 0.5) {
+    const budget = page === 0 ? firstHeight : nextHeight;
+    let end = Math.min(canvasHeight, y + budget);
+    const footerHeight = footerTop == null ? 0 : footerBottom - footerTop;
+    const keepFooters = footerTop != null && footerHeight < budget && footerTop < end && footerBottom > end && footerTop > y + 8;
+    if (end < canvasHeight - 0.5 && keepFooters) {
+      end = footerTop;
+    } else if (end < canvasHeight - 0.5) {
+      for (let i = blocks.length - 1; i >= 0; i--) {
+        const block = blocks[i];
+        if (block.top < end && block.bottom > end && block.top > y + 8) {
+          end = block.top;
+          break;
+        }
+      }
+    }
+    if (end <= y + 1) end = Math.min(canvasHeight, y + budget);
+    ends.push(end);
+    y = end;
+    page += 1;
+  }
+  return ends;
+}
+
+function mountYearPdfFrame(source) {
+  const iframe = document.createElement("iframe");
+  iframe.setAttribute("aria-hidden", "true");
+  iframe.style.cssText = "position:fixed; left:-12000px; top:0; width:1000px; height:4000px; border:0; background:#fff;";
+  document.body.appendChild(iframe);
+  const doc = iframe.contentDocument;
+  doc.open();
+  doc.write("<!DOCTYPE html><html><head><meta charset='utf-8'><style>" + yearPrintCss() + pdfSheetCss() + "</style></head><body class='pdf-sheet'></body></html>");
+  doc.close();
+  doc.body.appendChild(source.cloneNode(true));
+  const box = sheetBox(doc.body);
+  iframe.style.height = (box.height + 8) + "px";
+  return iframe;
+}
+
+function paintPdfSlice(pdf, canvas, start, end, drawWidth, margin, destY) {
+  const sliceHeight = Math.max(1, Math.round(end - start));
+  const pageCanvas = document.createElement("canvas");
+  pageCanvas.width = canvas.width;
+  pageCanvas.height = sliceHeight;
+  const ctx = pageCanvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+  ctx.drawImage(canvas, 0, Math.round(start), canvas.width, sliceHeight, 0, 0, canvas.width, sliceHeight);
+  const sliceDrawHeight = (sliceHeight * drawWidth) / canvas.width;
+  pdf.addImage(pageCanvas.toDataURL("image/jpeg", 0.95), "JPEG", margin, destY, drawWidth, sliceDrawHeight);
+  return sliceDrawHeight;
+}
+
+async function buildYearPdfBlob() {
+  const source = document.getElementById("print-root");
+  if (!source || !source.childElementCount) throw new Error("Year forecast is not ready");
+  await loadPdfLib();
+  const iframe = mountYearPdfFrame(source);
+  try {
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const box = sheetBox(iframe.contentDocument.body);
+    iframe.style.height = (box.height + 8) + "px";
+    const blocks = pdfBlockBounds(box.page);
+    const canvas = await window.html2canvas(box.page, {
+      scale: 2,
+      backgroundColor: "#ffffff",
+      width: box.width,
+      height: box.height,
+      windowWidth: box.width,
+      windowHeight: box.height,
+      scrollX: 0,
+      scrollY: 0
+    });
+    const scale = canvas.width / box.width;
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: "landscape", unit: "pt", format: "letter" });
+    pdf.setProperties({
+      title: "KMI Billing Forecast — At a Glance by Year",
+      subject: "Year forecast"
+    });
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const margin = 28;
+    const drawWidth = pageWidth - margin * 2;
+    const drawHeight = pageHeight - margin * 2;
+    const pageCanvasHeight = (drawHeight / drawWidth) * canvas.width;
+    const scaledBlocks = blocks.map((block) => ({
+      kind: block.kind,
+      top: block.top * scale,
+      bottom: block.bottom * scale
+    }));
+    const header = scaledBlocks.filter((block) => block.kind === "header")[0];
+    const headerHeight = header ? header.bottom - header.top : 0;
+    const laterHeight = Math.max(pageCanvasHeight * 0.55, pageCanvasHeight - headerHeight);
+    const ends = canvasPageEnds(canvas.height, pageCanvasHeight, laterHeight, scaledBlocks);
+    let start = 0;
+    ends.forEach((end, index) => {
+      if (index > 0) pdf.addPage();
+      let destY = margin;
+      const repeatHeader = header && start >= header.bottom - 1;
+      if (repeatHeader) {
+        destY += paintPdfSlice(pdf, canvas, header.top, header.bottom, drawWidth, margin, destY);
+      }
+      paintPdfSlice(pdf, canvas, start, end, drawWidth, margin, destY);
+      start = end;
+    });
+    return pdf.output("blob");
+  } finally {
+    iframe.remove();
+  }
+}
+
+function savePdfBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+async function downloadYearPdf() {
+  const btn = document.getElementById("year-download-btn");
+  if (!btn || btn.classList.contains("is-busy")) return;
+  const source = document.getElementById("print-root");
+  if (!source || !source.querySelector(".p-year-header")) return;
+  const label = btn.getAttribute("aria-label");
+  btn.classList.add("is-busy");
+  btn.disabled = true;
+  btn.setAttribute("aria-label", "Creating PDF");
+  try {
+    const blob = await buildYearPdfBlob();
+    savePdfBlob(blob, "KMI-Billing-Forecast-Year.pdf");
+  } catch (err) {
+    window.print();
+  } finally {
+    btn.classList.remove("is-busy");
+    btn.disabled = false;
+    btn.setAttribute("aria-label", label);
+  }
 }
 
 async function loadForecast() {
