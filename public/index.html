@@ -1300,6 +1300,41 @@
     color: #7d4c24;
     border-right: 1px solid #e8b784;
   }
+  .cost-rate-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    padding: 0 3px;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 3px;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 2px;
+  }
+  .cost-rate-btn:hover,
+  .cost-rate-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.7);
+    outline: none;
+  }
+  .cost-rate-input {
+    width: 4.2em;
+    border: none;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    padding: 1px 2px;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .cost-rate-input:focus {
+    outline: none;
+  }
   .footer-row.row-teal .footer-col {
     color: #7d4c24;
   }
@@ -3456,11 +3491,116 @@ function fmtYearCell(n) {
   return fmtYearMoney(n);
 }
 
+function kmiActualCostRate(config) {
+  const cfg = config || appConfig || {};
+  const raw = cfg.actualCostRate != null ? Number(cfg.actualCostRate) : Number(cfg.kmiCostRate);
+  return Number.isFinite(raw) && raw >= 0 ? raw : 0.75;
+}
+
+function formatCostPct(rate) {
+  return String(Math.round(Number(rate) * 1000) / 10);
+}
+
+function parseCostPct(raw) {
+  const text = String(raw).trim().split("%").join("").split(",").join("");
+  if (text === "") return null;
+  const pct = Number(text);
+  if (!Number.isFinite(pct) || pct < 0 || pct > 100) return null;
+  return Math.round(pct * 10) / 10;
+}
+
+function mountKmiActualCostLabel(label) {
+  label.textContent = "";
+  label.appendChild(document.createTextNode("KMI Actual Cost - "));
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "cost-rate-btn";
+  const pct = formatCostPct(kmiActualCostRate(appConfig));
+  btn.textContent = pct + "%";
+  btn.title = "Click to change this percentage on every report";
+  btn.setAttribute("aria-label", "KMI Actual Cost " + pct + " percent. Click to change it on every report.");
+  btn.addEventListener("click", () => editKmiActualCostRate(btn));
+  label.appendChild(btn);
+}
+
+function editKmiActualCostRate(btn) {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.inputMode = "decimal";
+  input.className = "cost-rate-input";
+  input.setAttribute("aria-label", "KMI Actual Cost percentage");
+  input.value = formatCostPct(kmiActualCostRate(appConfig));
+  btn.replaceWith(input);
+  input.focus();
+  input.select();
+
+  let settled = false;
+  function closeEditor() {
+    if (settled) return;
+    settled = true;
+    renderChart(appConfig, appJobs, appColors);
+  }
+  function commit() {
+    if (settled) return;
+    const pct = parseCostPct(input.value);
+    if (pct == null) {
+      closeEditor();
+      return;
+    }
+    const rate = pct / 100;
+    const shown = formatCostPct(kmiActualCostRate(appConfig));
+    settled = true;
+    if (formatCostPct(rate) === shown) {
+      renderChart(appConfig, appJobs, appColors);
+      return;
+    }
+    persistKmiActualCostRate(rate);
+  }
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commit();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeEditor();
+    }
+  });
+  input.addEventListener("blur", commit);
+}
+
+async function persistKmiActualCostRate(rate) {
+  const status = document.getElementById("api-status");
+  const prevActual = appConfig.actualCostRate;
+  const prevKmi = appConfig.kmiCostRate;
+  appConfig.actualCostRate = rate;
+  appConfig.kmiCostRate = rate;
+  renderChart(appConfig, appJobs, appColors);
+  try {
+    const res = await fetch(API + "/config", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ actualCostRate: rate, kmiCostRate: rate })
+    });
+    if (!res.ok) throw new Error("Save failed (" + res.status + ")");
+    if (status) status.textContent = "Saved · KMI Actual Cost " + formatCostPct(rate) + "%";
+  } catch (err) {
+    appConfig.actualCostRate = prevActual;
+    appConfig.kmiCostRate = prevKmi;
+    renderChart(appConfig, appJobs, appColors);
+    if (status) status.textContent = "Save failed";
+    openTaskDialog({
+      mode: "warn",
+      title: "Could not save KMI Actual Cost",
+      message: String(err.message || err)
+    });
+  }
+}
+
 function renderYearCards(years, billingByYear, backlogByYear, billedByYearMap, activeCounts, kmiCostRate, grandBilling) {
   const root = document.getElementById("year-cards");
   if (!root) return;
   root.innerHTML = "";
-  const costPct = Math.round(kmiCostRate * 100);
+  const costPct = formatCostPct(kmiCostRate);
   years.forEach((y) => {
     const billing = billingByYear[y] || 0;
     const billed = billedByYearMap[y] || 0;
@@ -3510,9 +3650,8 @@ function renderYearGlance(config, JOBS, colors) {
   const pageY = window.scrollY;
   const start = new Date(config.timelineStart + "T00:00:00");
   const end = new Date(config.timelineEnd + "T00:00:00");
-  const kmiCostRate = config.kmiCostRate != null ? Number(config.kmiCostRate) : 0.7;
-  const rate = Number.isFinite(kmiCostRate) ? kmiCostRate : 0.7;
-  const costPct = Math.round(rate * 100);
+  const rate = kmiActualCostRate(config);
+  const costPct = formatCostPct(rate);
 
   syncYearModeChrome();
   updatePeriodCopy(start, end);
@@ -3697,16 +3836,16 @@ function renderYearGlance(config, JOBS, colors) {
   years.forEach((y) => {
     kmiByYear[y] = (billingByYear[y] || 0) * rate;
   });
-  footerBar.appendChild(
-    appendFooterRow(
-      "KMI Actual Cost - " + costPct + "%",
-      kmiByYear,
-      grandBilling * rate,
-      "row-teal",
-      "label-teal",
-      false
-    )
+  const kmiRow = appendFooterRow(
+    "",
+    kmiByYear,
+    grandBilling * rate,
+    "row-teal",
+    "label-teal",
+    false
   );
+  mountKmiActualCostLabel(kmiRow.querySelector(".footer-label"));
+  footerBar.appendChild(kmiRow);
   chart.appendChild(footerBar);
 
   buildYearPrintPages({
@@ -3877,7 +4016,7 @@ function renderChart(config, JOBS, colors) {
   const pageY = window.scrollY;
   const TIMELINE_START = config.timelineStart;
   const TIMELINE_END = config.timelineEnd;
-  const actualCostRate = config.actualCostRate != null ? config.actualCostRate : 0.7;
+  const actualCostRate = kmiActualCostRate(config);
   const colorMap = {};
   (colors || []).forEach(c => { colorMap[c.id] = c; });
 
@@ -4374,7 +4513,6 @@ function renderChart(config, JOBS, colors) {
     const actualBillingMap = (config.actualBilling && typeof config.actualBilling === "object")
       ? config.actualBilling
       : {};
-    const costPct = Math.round(actualCostRate * 100);
 
     const actualBillingRow = document.createElement("div");
     actualBillingRow.className = "footer-row row-billing";
@@ -4443,7 +4581,7 @@ function renderChart(config, JOBS, colors) {
     actualCostRow.className = "footer-row row-teal";
     const actualCostLabel = document.createElement("div");
     actualCostLabel.className = "footer-label label-teal";
-    actualCostLabel.textContent = "KMI Actual Cost - " + costPct + "%";
+    mountKmiActualCostLabel(actualCostLabel);
     actualCostRow.appendChild(actualCostLabel);
     monthGroups.forEach((group) => {
       const cell = document.createElement("div");
@@ -4675,7 +4813,7 @@ function renderChart(config, JOBS, colors) {
           const actualBillingMap = (config.actualBilling && typeof config.actualBilling === "object")
             ? config.actualBilling
             : {};
-          const costPct = Math.round(actualCostRate * 100);
+          const costPct = formatCostPct(actualCostRate);
 
           const pBilling = document.createElement("div");
           pBilling.className = "p-billing-row";
