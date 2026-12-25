@@ -1,0 +1,10 @@
+---
+description: Use the graphify knowledge graph to find relevant files before reading raw files
+alwaysApply: true
+---
+
+This project has a code-only graphify knowledge graph in `graphify-out/`.
+
+- Before opening raw files, read `graphify-out/GRAPH_REPORT.md` and query `graphify-out/graph.json` (for example with `graphify query "<question>"`, `graphify explain "<name>"` or `graphify path "<A>" "<B>"`) to find the files relevant to the task.
+- Then open only the files you actually need, and only the parts you need. Avoid broad searches or full-repo reads when the graph already points to the right files.
+- The graph may be stale. If it disagrees with the files on disk, trust the files. It can be refreshed with `graphify update .` (AST-only, no API cost).
