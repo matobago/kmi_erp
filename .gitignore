@@ -2,3 +2,8 @@ node_modules/
 .env
 .env.local
 .vercel
+
+# graphify generated files not committed
+graphify-out/cache/
+graphify-out/graph.html
+graphify-out/obsidian/

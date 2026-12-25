@@ -1,0 +1,6 @@
+# Cursor token optimization: keep large, binary, generated and vendor files out of agent context.
+# This repo has no images, videos, fonts or other binary assets; its files are source and small data.
+
+# Dependencies and deploy output
+node_modules/
+.vercel/

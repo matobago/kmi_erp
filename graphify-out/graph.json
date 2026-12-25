@@ -1,0 +1,1299 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "db.json",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L1",
+      "id": "db",
+      "community": 5,
+      "norm_label": "db.json"
+    },
+    {
+      "label": "config",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L2",
+      "id": "db_config",
+      "community": 1,
+      "norm_label": "config"
+    },
+    {
+      "label": "title",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L3",
+      "id": "db_config_title",
+      "community": 1,
+      "norm_label": "title"
+    },
+    {
+      "label": "timelineStart",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L4",
+      "id": "db_config_timelinestart",
+      "community": 1,
+      "norm_label": "timelinestart"
+    },
+    {
+      "label": "timelineEnd",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L5",
+      "id": "db_config_timelineend",
+      "community": 1,
+      "norm_label": "timelineend"
+    },
+    {
+      "label": "placeholderValue",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L6",
+      "id": "db_config_placeholdervalue",
+      "community": 1,
+      "norm_label": "placeholdervalue"
+    },
+    {
+      "label": "actualCostRate",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L7",
+      "id": "db_config_actualcostrate",
+      "community": 1,
+      "norm_label": "actualcostrate"
+    },
+    {
+      "label": "kmiCostRate",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L8",
+      "id": "db_config_kmicostrate",
+      "community": 1,
+      "norm_label": "kmicostrate"
+    },
+    {
+      "label": "actualBilling",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L9",
+      "id": "db_config_actualbilling",
+      "community": 6,
+      "norm_label": "actualbilling"
+    },
+    {
+      "label": "2026-07",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L10",
+      "id": "db_actualbilling_2026_07",
+      "community": 6,
+      "norm_label": "2026-07"
+    },
+    {
+      "label": "2026-08",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L11",
+      "id": "db_actualbilling_2026_08",
+      "community": 6,
+      "norm_label": "2026-08"
+    },
+    {
+      "label": "2026-09",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L12",
+      "id": "db_actualbilling_2026_09",
+      "community": 6,
+      "norm_label": "2026-09"
+    },
+    {
+      "label": "jobOrder",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L14",
+      "id": "db_config_joborder",
+      "community": 1,
+      "norm_label": "joborder"
+    },
+    {
+      "label": "crewLaborCost",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L41",
+      "id": "db_config_crewlaborcost",
+      "community": 1,
+      "norm_label": "crewlaborcost"
+    },
+    {
+      "label": "crewDaysPerPeriod",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L42",
+      "id": "db_config_crewdaysperperiod",
+      "community": 1,
+      "norm_label": "crewdaysperperiod"
+    },
+    {
+      "label": "colors",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L44",
+      "id": "db_colors",
+      "community": 5,
+      "norm_label": "colors"
+    },
+    {
+      "label": "jobs",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L124",
+      "id": "db_jobs",
+      "community": 5,
+      "norm_label": "jobs"
+    },
+    {
+      "label": "specialTasks",
+      "file_type": "code",
+      "source_file": "db.json",
+      "source_location": "L796",
+      "id": "db_specialtasks",
+      "community": 5,
+      "norm_label": "specialtasks"
+    },
+    {
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L1",
+      "id": "package",
+      "community": 2,
+      "norm_label": "package.json"
+    },
+    {
+      "label": "name",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "id": "package_name",
+      "community": 2,
+      "norm_label": "name"
+    },
+    {
+      "label": "private",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "id": "package_private",
+      "community": 2,
+      "norm_label": "private"
+    },
+    {
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "id": "package_scripts",
+      "community": 2,
+      "norm_label": "scripts"
+    },
+    {
+      "label": "start",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "id": "package_scripts_start",
+      "community": 2,
+      "norm_label": "start"
+    },
+    {
+      "label": "pull-db",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "id": "package_scripts_pull_db",
+      "community": 2,
+      "norm_label": "pull-db"
+    },
+    {
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "id": "package_dependencies",
+      "community": 2,
+      "norm_label": "dependencies"
+    },
+    {
+      "label": "@upstash/redis",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "id": "package_dependencies_upstash_redis",
+      "community": 2,
+      "norm_label": "@upstash/redis"
+    },
+    {
+      "label": "json-server",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "id": "package_dependencies_json_server",
+      "community": 2,
+      "norm_label": "json-server"
+    },
+    {
+      "label": "pull-production.js",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L1",
+      "id": "scripts_pull_production",
+      "community": 3,
+      "norm_label": "pull-production.js"
+    },
+    {
+      "label": "fs",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L1",
+      "id": "scripts_pull_production_fs",
+      "community": 3,
+      "norm_label": "fs"
+    },
+    {
+      "label": "path",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L2",
+      "id": "scripts_pull_production_path",
+      "community": 3,
+      "norm_label": "path"
+    },
+    {
+      "label": "baseUrl",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L4",
+      "id": "scripts_pull_production_baseurl",
+      "community": 3,
+      "norm_label": "baseurl"
+    },
+    {
+      "label": "dbFile",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L8",
+      "id": "scripts_pull_production_dbfile",
+      "community": 3,
+      "norm_label": "dbfile"
+    },
+    {
+      "label": "fetchJson()",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L10",
+      "id": "scripts_pull_production_fetchjson",
+      "community": 3,
+      "norm_label": "fetchjson()"
+    },
+    {
+      "label": "assertState()",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L18",
+      "id": "scripts_pull_production_assertstate",
+      "community": 3,
+      "norm_label": "assertstate()"
+    },
+    {
+      "label": "migrateChangeOrderJobs()",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L30",
+      "id": "scripts_pull_production_migratechangeorderjobs",
+      "community": 3,
+      "norm_label": "migratechangeorderjobs()"
+    },
+    {
+      "label": "pullProduction()",
+      "file_type": "code",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L67",
+      "id": "scripts_pull_production_pullproduction",
+      "community": 3,
+      "norm_label": "pullproduction()"
+    },
+    {
+      "label": "server.js",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L1",
+      "id": "server",
+      "community": 0,
+      "norm_label": "server.js"
+    },
+    {
+      "label": "path",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L1",
+      "id": "server_path",
+      "community": 0,
+      "norm_label": "path"
+    },
+    {
+      "label": "jsonServer",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L2",
+      "id": "server_jsonserver",
+      "community": 0,
+      "norm_label": "jsonserver"
+    },
+    {
+      "label": "{\n  useRedis,\n  dbFile,\n  loadSeed,\n  loadState,\n  saveState,\n}",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L3",
+      "id": "server_useredis_dbfile_loadseed_loadstate_savestate",
+      "community": 0,
+      "norm_label": "{\n  useredis,\n  dbfile,\n  loadseed,\n  loadstate,\n  savestate,\n}"
+    },
+    {
+      "label": "server",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L11",
+      "id": "server_server",
+      "community": 0,
+      "norm_label": "server"
+    },
+    {
+      "label": "middlewares",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L15",
+      "id": "server_middlewares",
+      "community": 0,
+      "norm_label": "middlewares"
+    },
+    {
+      "label": "mutating",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L19",
+      "id": "server_mutating",
+      "community": 0,
+      "norm_label": "mutating"
+    },
+    {
+      "label": "ensureStateShape()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L24",
+      "id": "server_ensurestateshape",
+      "community": 0,
+      "norm_label": "ensurestateshape()"
+    },
+    {
+      "label": "persistThen()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L47",
+      "id": "server_persistthen",
+      "community": 9,
+      "norm_label": "persistthen()"
+    },
+    {
+      "label": "nextJobId()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L126",
+      "id": "server_nextjobid",
+      "community": 0,
+      "norm_label": "nextjobid()"
+    },
+    {
+      "label": "normalizeTask()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L135",
+      "id": "server_normalizetask",
+      "community": 8,
+      "norm_label": "normalizetask()"
+    },
+    {
+      "label": "nextSpecialTaskId()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L147",
+      "id": "server_nextspecialtaskid",
+      "community": 0,
+      "norm_label": "nextspecialtaskid()"
+    },
+    {
+      "label": "normalizeSpecialTask()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L156",
+      "id": "server_normalizespecialtask",
+      "community": 8,
+      "norm_label": "normalizespecialtask()"
+    },
+    {
+      "label": "normalizeSpecialTasks()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L162",
+      "id": "server_normalizespecialtasks",
+      "community": 0,
+      "norm_label": "normalizespecialtasks()"
+    },
+    {
+      "label": "normalizeJobs()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L168",
+      "id": "server_normalizejobs",
+      "community": 0,
+      "norm_label": "normalizejobs()"
+    },
+    {
+      "label": "normalizeColors()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L179",
+      "id": "server_normalizecolors",
+      "community": 0,
+      "norm_label": "normalizecolors()"
+    },
+    {
+      "label": "store.js",
+      "file_type": "code",
+      "source_file": "store.js",
+      "source_location": "L1",
+      "id": "store",
+      "community": 4,
+      "norm_label": "store.js"
+    },
+    {
+      "label": "fs",
+      "file_type": "code",
+      "source_file": "store.js",
+      "source_location": "L1",
+      "id": "store_fs",
+      "community": 4,
+      "norm_label": "fs"
+    },
+    {
+      "label": "path",
+      "file_type": "code",
+      "source_file": "store.js",
+      "source_location": "L2",
+      "id": "store_path",
+      "community": 4,
+      "norm_label": "path"
+    },
+    {
+      "label": "dbFile",
+      "file_type": "code",
+      "source_file": "store.js",
+      "source_location": "L5",
+      "id": "store_dbfile",
+      "community": 4,
+      "norm_label": "dbfile"
+    },
+    {
+      "label": "useRedis",
+      "file_type": "code",
+      "source_file": "store.js",
+      "source_location": "L12",
+      "id": "store_useredis",
+      "community": 4,
+      "norm_label": "useredis"
+    },
+    {
+      "label": "loadSeed()",
+      "file_type": "code",
+      "source_file": "store.js",
+      "source_location": "L20",
+      "id": "store_loadseed",
+      "community": 4,
+      "norm_label": "loadseed()"
+    },
+    {
+      "label": "loadState()",
+      "file_type": "code",
+      "source_file": "store.js",
+      "source_location": "L24",
+      "id": "store_loadstate",
+      "community": 4,
+      "norm_label": "loadstate()"
+    },
+    {
+      "label": "saveState()",
+      "file_type": "code",
+      "source_file": "store.js",
+      "source_location": "L32",
+      "id": "store_savestate",
+      "community": 9,
+      "norm_label": "savestate()"
+    },
+    {
+      "label": "vercel.json",
+      "file_type": "code",
+      "source_file": "vercel.json",
+      "source_location": "L1",
+      "id": "vercel",
+      "community": 7,
+      "norm_label": "vercel.json"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "vercel.json",
+      "source_location": "L2",
+      "id": "vercel_version",
+      "community": 7,
+      "norm_label": "version"
+    },
+    {
+      "label": "builds",
+      "file_type": "code",
+      "source_file": "vercel.json",
+      "source_location": "L3",
+      "id": "vercel_builds",
+      "community": 7,
+      "norm_label": "builds"
+    },
+    {
+      "label": "routes",
+      "file_type": "code",
+      "source_file": "vercel.json",
+      "source_location": "L4",
+      "id": "vercel_routes",
+      "community": 7,
+      "norm_label": "routes"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "db",
+      "target": "db_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "db",
+      "target": "db_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L124",
+      "weight": 1.0,
+      "source": "db",
+      "target": "db_jobs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L796",
+      "weight": 1.0,
+      "source": "db",
+      "target": "db_specialtasks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_actualbilling",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_actualcostrate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_crewdaysperperiod",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_crewlaborcost",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_joborder",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_kmicostrate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_placeholdervalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_timelineend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_timelinestart",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "db_config",
+      "target": "db_config_title",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "db_config_actualbilling",
+      "target": "db_actualbilling_2026_07",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "db_config_actualbilling",
+      "target": "db_actualbilling_2026_08",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "db.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "db_config_actualbilling",
+      "target": "db_actualbilling_2026_09",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "package",
+      "target": "package_dependencies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "package",
+      "target": "package_name",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "package",
+      "target": "package_private",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "package",
+      "target": "package_scripts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "package_scripts",
+      "target": "package_scripts_pull_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "package_scripts",
+      "target": "package_scripts_start",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "package_dependencies",
+      "target": "package_dependencies_json_server",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "package_dependencies",
+      "target": "package_dependencies_upstash_redis",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "scripts_pull_production",
+      "target": "scripts_pull_production_assertstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "scripts_pull_production",
+      "target": "scripts_pull_production_baseurl",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "scripts_pull_production",
+      "target": "scripts_pull_production_dbfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "scripts_pull_production",
+      "target": "scripts_pull_production_fetchjson",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "scripts_pull_production",
+      "target": "scripts_pull_production_fs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "scripts_pull_production",
+      "target": "scripts_pull_production_migratechangeorderjobs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "scripts_pull_production",
+      "target": "scripts_pull_production_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "scripts_pull_production",
+      "target": "scripts_pull_production_pullproduction",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "scripts_pull_production_pullproduction",
+      "target": "scripts_pull_production_fetchjson",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "scripts_pull_production_pullproduction",
+      "target": "scripts_pull_production_assertstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/pull-production.js",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "scripts_pull_production_pullproduction",
+      "target": "scripts_pull_production_migratechangeorderjobs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_ensurestateshape",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_jsonserver",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_middlewares",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_mutating",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L126",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_nextjobid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_nextspecialtaskid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L179",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_normalizecolors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L168",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_normalizejobs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L156",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_normalizespecialtask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L162",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_normalizespecialtasks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L135",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_normalizetask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_persistthen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_server",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "server",
+      "target": "server_useredis_dbfile_loadseed_loadstate_savestate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "server",
+      "target": "store",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "server",
+      "target": "store_dbfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "server",
+      "target": "store_loadseed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "server",
+      "target": "store_loadstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "server",
+      "target": "store_savestate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "server",
+      "target": "store_useredis",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "server.js",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "server_persistthen",
+      "target": "store_savestate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L157",
+      "weight": 1.0,
+      "source": "server_normalizespecialtask",
+      "target": "server_normalizetask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "store",
+      "target": "store_dbfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "store",
+      "target": "store_fs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store.js",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "store",
+      "target": "store_loadseed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "store",
+      "target": "store_loadstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "store",
+      "target": "store_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store.js",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "store",
+      "target": "store_savestate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "store.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "store",
+      "target": "store_useredis",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "store.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "store_loadstate",
+      "target": "store_loadseed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "vercel.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "vercel",
+      "target": "vercel_builds",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "vercel.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "vercel",
+      "target": "vercel_routes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "vercel.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "vercel",
+      "target": "vercel_version",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "cc4aa9c433d7556d92636edae7910485f95828ca"
+}
